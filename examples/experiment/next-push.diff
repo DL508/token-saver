@@ -1,0 +1,18 @@
+--- a/src/billing/invoice.ts
++++ b/src/billing/invoice.ts
+@@ -40,5 +40,6 @@ export function totalFor(lines: Line[]): number {
+   let totalCents = 0;
+-  for (const l of lines) totalCents += l.qty * l.unitPrice * 100;
++  for (const l of lines) {
++    totalCents += Math.round(l.qty * l.unitPrice * 100);
++  }
+   return totalCents / 100;
+ }
+--- a/src/auth/session.ts
++++ b/src/auth/session.ts
+@@ -15,4 +15,4 @@ export function refresh(token: string) {
+   if (!token) return null;
+-  const exp = decode(token).exp;
++  const exp = decode(token)?.exp ?? 0;
+   return exp > Date.now() / 1000 ? token : null;
+ }

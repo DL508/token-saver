@@ -1,0 +1,5 @@
+[
+  { "file": "src/billing/invoice.ts", "line": 42, "severity": "warning" },
+  { "file": "src/billing/invoice.ts", "line": 88, "severity": "info" },
+  { "file": "src/auth/session.ts", "line": 17, "severity": "critical" }
+]

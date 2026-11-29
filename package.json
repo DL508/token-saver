@@ -1,0 +1,113 @@
+{
+  "name": "token-saver",
+  "version": "0.12.0",
+  "description": "Cost-quality control plane for coding-agent fleets: prefix stabilizer, cache telemetry, call-hygiene lint, and cache-safe model/effort experiments.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "token-saver": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./proxy": {
+      "types": "./dist/adapters/proxy/server.d.ts",
+      "default": "./dist/adapters/proxy/server.js"
+    },
+    "./opencode": "./src/adapters/opencode/plugin.ts"
+  },
+  "scripts": {
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "doctor": "tsx examples/doctor.ts",
+    "demo": "tsx examples/demo.ts",
+    "proxy": "tsx src/cli.ts proxy",
+    "proxy:watch": "tsx src/cli.ts proxy --watch",
+    "report": "tsx src/cli.ts report token-saver-ledger.jsonl",
+    "simulate": "tsx examples/simulate.ts",
+    "lint-example": "tsx src/cli.ts lint examples/v1-request.json",
+    "save-baseline": "node -e \"require('fs').renameSync('token-saver-ledger.jsonl','token-saver-ledger-before.jsonl'); console.log('Saved your before numbers to token-saver-ledger-before.jsonl')\"",
+    "report:before": "tsx src/cli.ts report token-saver-ledger-before.jsonl",
+    "demo:openai": "tsx examples/demo-openai.ts",
+    "cache": "tsx src/cli.ts cache token-saver-ledger.jsonl",
+    "demo:ttl": "tsx examples/demo-ttl.ts",
+    "verify": "tsx src/cli.ts verify",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"examples/**/*.ts\" \"scripts/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"examples/**/*.ts\" \"scripts/**/*.ts\"",
+    "coverage": "c8 tsx --test test/*.test.ts && c8 check-coverage --per-file=false --branches 90 --lines 95 --functions 100 --statements 95",
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build && npm run typecheck && npm test",
+    "demo:providers": "tsx examples/demo-providers.ts",
+    "tokens": "tsx src/cli.ts tokens",
+    "calibrate": "tsx src/cli.ts calibrate token-saver-ledger.jsonl",
+    "tokenizer:accuracy": "tsx examples/tokenizer-accuracy.ts",
+    "dashboard": "tsx src/cli.ts dashboard token-saver-ledger.jsonl",
+    "demo:dashboard": "tsx examples/dashboard-sample.ts",
+    "docs:overview": "tsx examples/overview.ts",
+    "docs:check": "tsx examples/check-docs.ts",
+    "github:setup": "tsx scripts/github-setup.ts",
+    "docs:site": "tsx examples/site.ts",
+    "docs:demo": "tsx examples/demo-page.ts"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@opencode/plugin": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.0.32",
+    "@types/node": "22.20.5",
+    "c8": "10.1.3",
+    "gpt-tokenizer": "4.0.0",
+    "prettier": "3.6.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "llm",
+    "prompt-caching",
+    "tokens",
+    "cost-optimization",
+    "anthropic",
+    "openai",
+    "claude",
+    "codex",
+    "opencode",
+    "ai-agents",
+    "proxy",
+    "finops",
+    "gemini",
+    "bedrock",
+    "aws",
+    "google"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DL508/token-saver.git"
+  },
+  "homepage": "https://github.com/DL508/token-saver#readme",
+  "bugs": {
+    "url": "https://github.com/DL508/token-saver/issues"
+  },
+  "author": "Token-Saver contributors",
+  "files": [
+    "dist",
+    "src",
+    "examples",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "main": "./dist/core/index.js",
+  "types": "./dist/core/index.d.ts"
+}

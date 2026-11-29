@@ -1,0 +1,12 @@
+{
+  "id": "review-effort-2026-10",
+  "agent": "code-review",
+  "control": "sonnet-high",
+  "arms": [
+    { "id": "sonnet-high", "model": "anthropic/claude-sonnet-5-5", "effort": "high" },
+    { "id": "sonnet-medium", "model": "anthropic/claude-sonnet-5-5", "effort": "medium" }
+  ],
+  "qualityMetric": "actedOn",
+  "nonInferiorityMargin": 0.1,
+  "minSessionsPerArm": 50
+}

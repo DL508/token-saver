@@ -1,0 +1,10 @@
+# Merge into ~/.codex/config.toml (Mac/Linux) or %USERPROFILE%\.codex\config.toml (Windows).
+# Keep the first two lines ABOVE any [table] header.
+model = "gpt-6.1-sol"
+model_provider = "token-saver"
+
+[model_providers.token-saver]
+name = "Token-Saver proxy"
+base_url = "http://127.0.0.1:8787/v1"
+wire_api = "responses"
+env_key = "OPENAI_API_KEY"
