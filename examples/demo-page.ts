@@ -1,12 +1,14 @@
 /**
- * npm run docs:demo — build ONE self-contained showcase page: token-saver-demo.html.
+ * npm run docs:demo — build the self-contained GitHub Pages home. Written to BOTH the repo root
+ * and docs/ (each with a .nojekyll), so GitHub Pages works whether you "Deploy from a branch" with
+ * folder / (root) OR /docs — whichever your repo lets you pick.
  *
  * Unlike the multi-file Pages site, this is a single file: the dashboard screenshot is inlined as a
  * data URI, there is no JavaScript, no network, and the interactive "save mode" toggle is pure CSS
  * (a hidden checkbox + sibling selectors). Open it from disk, email it, host it anywhere, or publish
  * it. GitHub links come from package.json so `npm run github:setup` fixes them too.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const pkg = JSON.parse(readFileSync(ROOT + "package.json", "utf8")) as { version: string; repository?: { url?: string }; homepage?: string };
@@ -185,6 +187,12 @@ npm run dashboard       <span class="c"># open the dashboard above</span></code>
 }
 
 if (process.argv[1] && process.argv[1].endsWith("demo-page.ts")) {
-  writeFileSync(ROOT + "token-saver-demo.html", renderDemoPage());
-  console.log(`Wrote token-saver-demo.html (v${pkg.version}), single self-contained file.`);
+  const html = renderDemoPage();
+  // Pages home in both locations so "Deploy from a branch" works with EITHER folder: / (root) or /docs.
+  mkdirSync(ROOT + "docs", { recursive: true });
+  for (const dir of ["", "docs/"]) {
+    writeFileSync(ROOT + dir + "index.html", html);
+    writeFileSync(ROOT + dir + ".nojekyll", ""); // serve the HTML as-is, no Jekyll build
+  }
+  console.log(`Wrote index.html + .nojekyll to the root and docs/ (v${pkg.version}) — Pages home for "/ (root)" OR "/docs".`);
 }
