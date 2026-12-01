@@ -5,6 +5,8 @@ One page per release, newest first. What each one means for you when upgrading i
 
 | Version | Highlights |
 | --- | --- |
+| [v0.12.2](v0.12.2.md) | Pages works from /docs or / (root) |
+| [v0.12.1](v0.12.1.md) | Reliable GitHub Pages via "Deploy from a branch" |
 | [v0.12.0](v0.12.0.md) | Renamed the whole project from Plumb to Token-Saver |
 | [v0.11.1](v0.11.1.md) | Beginner publishing guide, single-file demo page, social-preview image |
 | [v0.11.0](v0.11.0.md) | GitHub Pages landing page with an animated hero, origin story and live demo links |

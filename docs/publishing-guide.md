@@ -179,21 +179,28 @@ README.
 
 ## Part 7 — Turn on the live demo (5 min)
 
-The project includes a ready-made website (an animated landing page with the origin story and links
-to the live dashboard and feature demos). GitHub hosts it for free.
+The repo ships a ready-made demo page (`index.html` at the top level), so GitHub can host it with no
+build step.
 
 1. On the repo page go to **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. That's it. The included **"Deploy site to Pages"** workflow runs automatically and publishes your
-   site. Watch it in the **Actions** tab; the first deploy takes a minute or two.
-4. When it's done, the **Settings → Pages** screen shows your live link:
-   `https://DL508.github.io/token-saver/`. Open it — you should see the animated page. Click the **save mode**
-   switch to watch the cost drop.
+2. Under **Build and deployment → Source**, choose **Deploy from a branch** (not "GitHub Actions").
+3. Two dropdowns appear. Set the branch to **`main`**. For the folder, pick **`/docs`** (recommended
+   — GitHub always offers it); **`/ (root)`** also works if it's available. Click **Save**. (If **Save**
+   stays grey, the branch box is still on **"None"** — open it and pick `main`.)
+4. Wait 1–2 minutes and refresh. The **Settings → Pages** screen shows your live link:
+   `https://DL508.github.io/token-saver/`. Open it — you should see the animated page. Click the **save
+   mode** switch to watch the cost drop.
 
 **Now finish the About panel:** go back to the ⚙ (Part 6) and paste that link into **Website**.
 
-> The site rebuilds itself from your code on every push, so it never goes stale. There's also a
-> single-file demo at `token-saver-demo.html` if you ever want to email or host the demo on its own.
+> **Why `/docs`?** The repo ships the demo page (`index.html`) in **both** the root and the `docs/`
+> folder, so "Deploy from a branch" works with whichever folder GitHub lets you choose. `/docs` is the
+> safest because GitHub always offers it. **Why not "GitHub Actions"?** That waits for a build workflow
+> that can silently do nothing on a first setup (and the `.github` folder may not upload via the browser).
+>
+> **Advanced, optional:** the repo also includes a richer multi-page landing in `site/`. To publish
+> that instead, set **Source: GitHub Actions** and run the **"Deploy site to Pages (optional)"**
+> workflow from the Actions tab. You don't need this.
 
 ---
 

@@ -77,7 +77,9 @@ GitHub can host a web page for your project, for free. Your folder already inclu
 1. On your repo page, click **Settings** (top menu).
 2. In the left sidebar, click **Pages**.
 3. Under **Build and deployment → Source**, choose **Deploy from a branch**.
-4. Two dropdowns appear. Set the first to **`main`** and the second to **`/ (root)`**. Click **Save**.
+4. Two dropdowns appear. Open the **first** (it may say **"None"**) and choose **`main`**. For the
+   **second (folder)**, pick **`/docs`** — it's always available. (`/ (root)` works too if you can
+   select it; if it's greyed, just use `/docs`.) Click **Save**.
 5. Wait 1–2 minutes, then refresh the page. A green banner shows your live link:
    **`https://DL508.github.io/token-saver/`**.
 6. Open that link. You should see your demo — click the **save mode** switch and watch the cost drop.
@@ -122,9 +124,9 @@ A *release* is a labelled snapshot people can point to, shown on your Releases p
 
 1. On your repo page, look at the right sidebar for **Releases** → click **Create a new release**
    (or the link **Releases**, then **Draft a new release**).
-2. Click **Choose a tag**, type **`v0.12.0`**, then click **Create new tag: v0.12.0 on publish**.
-3. **Release title:** `v0.12.0 — Renamed to Token-Saver`.
-4. **Description:** open the file `docs/releases/v0.12.0.md` in your folder (any text viewer), copy its
+2. Click **Choose a tag**, type **`v0.12.1`**, then click **Create new tag: v0.12.1 on publish**.
+3. **Release title:** `v0.12.1 — Reliable GitHub Pages (deploy from branch)`.
+4. **Description:** open the file `docs/releases/v0.12.1.md` in your folder (any text viewer), copy its
    text, and paste it here.
 5. Leave **Set as the latest release** ticked. Click **Publish release**.
 
@@ -156,8 +158,8 @@ Everything you paste, in one place.
 | About → Website | `https://DL508.github.io/token-saver/` |
 | About → Topics | `prompt-caching llm tokens cost-optimization ai-agents claude openai gemini bedrock developer-tools` |
 | Settings → Social preview image | `docs/assets/social-preview.png` |
-| Release title | `v0.12.0 — Renamed to Token-Saver` |
-| Release notes | contents of `docs/releases/v0.12.0.md` |
+| Release title | `v0.12.1 — Reliable GitHub Pages (deploy from branch)` |
+| Release notes | contents of `docs/releases/v0.12.1.md` |
 
 **Your README already follows the layout of a top open-source project** (modeled on
 [Reactive Resume](https://github.com/reactive-resume/reactive-resume)), in this order: a banner, a
@@ -200,6 +202,8 @@ reference (make it yours):
 | --- | --- |
 | The green "Create repository" made a repo with files already in it | You left an "Initialize" box ticked in Part 2. Easiest fix: **Settings → scroll to Danger Zone → Delete this repository**, then redo Part 2 with the boxes unticked. |
 | The upload says there are too many files | Drag them in two or three smaller batches; each becomes its own upload (Part 3). |
+| The folder dropdown only lets me **Save** with `/docs` | Don't pick `/docs` — your home page (`index.html`) is at the **root**, so `/docs` would 404. Save being grayed on **`/ (root)`** usually means it's **already saved that way** (check the top of the page for "Your site is live at…"). To force it: pick `/docs`, Save, then switch back to **`/ (root)`** and Save again — just end on `/ (root)`. |
+| On the Pages screen, **Save** is grayed out | The **branch** box is still on **"None"** — open that first dropdown and choose **`main`**; Save then lights up. If `main` isn't listed, your files aren't committed yet: open the repo's **Code** tab, and if it's empty, redo the upload and click the green **Commit changes** button. (If the top of the Pages screen already says "Your site is live/being built", it's already set — just wait.) |
 | The demo link shows "404" | Wait a couple of minutes after Part 4 and refresh; the first publish is slow. Double-check Source is **Deploy from a branch → main → / (root)**. |
 | A red ✗ in the Actions tab | Harmless — it's an automatic code test, not your demo. Ignore it, or re-upload any missing files. |
 | The banner image is broken on the README | Not every file uploaded. Re-run Part 3 and make sure the `docs` folder went up. |

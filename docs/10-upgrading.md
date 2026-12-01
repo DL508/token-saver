@@ -22,6 +22,8 @@ Nothing in an upgrade rewrites them.
 
 | From → to | Must you do anything? | Numbers that move (your spend doesn't) |
 | --- | --- | --- |
+| 0.12.1 → 0.12.2 | No | None. The demo now deploys from `/docs` or `/ (root)` — pick whichever GitHub offers |
+| 0.12.0 → 0.12.1 | No | None. Live-demo setup is now "Deploy from a branch → / (root)" |
 | 0.11.1 → 0.12.0 | **Yes, if you scripted it** | The project is renamed to Token-Saver: `PLUMB_*` env vars, `plumb-ledger.jsonl`, `/plumb/*` endpoints and the `plumb` command all change |
 | 0.11.0 → 0.11.1 | No | None. Adds the publishing guide, demo page, and social image |
 | 0.10.2 → 0.11.0 | No | None. Adds the `site/` landing page and a Pages workflow |
@@ -36,6 +38,14 @@ Nothing in an upgrade rewrites them.
 | ≤ 0.3 → 0.4 | No | None |
 
 ## Version by version
+
+### 0.12.2 — GitHub Pages works from / (root) OR /docs
+- **Do:** when turning on the demo, choose **Settings → Pages → Deploy from a branch → `main`**, then
+  the folder **`/docs`** (always available) or **`/ (root)`** — either serves the committed demo page.
+
+### 0.12.1 — Reliable GitHub Pages (deploy from branch)
+- **Do:** when turning on the demo, choose **Settings → Pages → Deploy from a branch → `main` →
+  `/ (root)`** (not "GitHub Actions"). The repo now ships a committed `index.html` for this.
 
 ### 0.12.0 — Renamed to Token-Saver
 - **Do:** if you set `PLUMB_*` environment variables, used `plumb-ledger.jsonl`, hit the `/plumb/*`
