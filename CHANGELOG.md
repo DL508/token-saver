@@ -4,6 +4,33 @@ All notable changes to Token-Saver are recorded here. Dates are when the work wa
 build log. Versions follow [semantic versioning](https://semver.org/); Token-Saver is pre-1.0, so minor
 versions may still change behaviour.
 
+## [0.12.2] — 2026-11-21 — GitHub Pages works from / (root) OR /docs
+
+Some repositories only let you pick `/docs` in the Pages "Deploy from a branch" folder dropdown. The
+demo page is now committed in **both** the repo root and `docs/` (each with a `.nojekyll`), so Pages
+works whichever folder GitHub offers you. `npm run docs:demo` writes both.
+
+- Guides now recommend **Deploy from a branch → `main` → `/docs`** (always available), noting
+  `/ (root)` also works if selectable.
+- The self-contained demo is identical in both places and inlines its image, so serving from `/docs`
+  (alongside the markdown docs) is safe.
+- 169 tests pass; `docs/index.html` is included in `github:setup` like the other published files.
+
+## [0.12.1] — 2026-11-21 — Reliable GitHub Pages (deploy from branch)
+
+A publishing fix. Turning on the live demo now uses the simplest, most reliable path.
+
+- **The demo is served from a committed `index.html` at the repo root** (plus `.nojekyll`), so GitHub
+  Pages can host it with **Settings → Pages → Deploy from a branch → `main` → `/ (root)`** — no build
+  step, and it works even if you uploaded through the browser. `npm run docs:demo` regenerates it.
+- **The Actions-based Pages workflow is now optional and manual** (`workflow_dispatch` only), renamed
+  "Deploy site to Pages (optional)". It no longer runs automatically, so it can't show a confusing
+  failed run when you use branch deploy. Use it only if you prefer to publish the richer `site/` folder.
+- **Both publishing guides now agree** on "Deploy from a branch → / (root)" and explain why the
+  "GitHub Actions" source could silently fail on a first setup.
+- All 169 tests pass; the committed `index.html` is included in `github:setup` (its owner links are
+  rewritten like the other published files).
+
 ## [0.12.0] — 2026-11-21 — Renamed to Token-Saver
 
 The project is now **Token-Saver** (previously Plumb). This is a rename only — behaviour and features
@@ -334,6 +361,8 @@ The original cost-quality control plane for coding-agent fleets.
 - Two entry points: an OpenCode v2 plugin and an Anthropic-compatible proxy, plus a CLI.
 - Tests: 21 passing; typechecks against the real `@opencode/plugin` types.
 
+[0.12.2]: https://github.com/DL508/token-saver/releases/tag/v0.12.2
+[0.12.1]: https://github.com/DL508/token-saver/releases/tag/v0.12.1
 [0.12.0]: https://github.com/DL508/token-saver/releases/tag/v0.12.0
 [0.11.1]: https://github.com/DL508/token-saver/releases/tag/v0.11.1
 [0.11.0]: https://github.com/DL508/token-saver/releases/tag/v0.11.0

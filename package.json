@@ -1,6 +1,6 @@
 {
   "name": "token-saver",
-  "version": "0.12.0",
+  "version": "0.12.2",
   "description": "Cost-quality control plane for coding-agent fleets: prefix stabilizer, cache telemetry, call-hygiene lint, and cache-safe model/effort experiments.",
   "type": "module",
   "license": "MIT",

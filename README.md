@@ -28,8 +28,7 @@ I kept watching AI coding agents quietly run up bills. They resend the same inst
 step, and a single stray detail — a date, a folder path — turns a cheap cached read back into a
 full-price write. The fix was known, but it lived inside the kind of platform team most of us don't
 have. So I packaged that discipline into a small tool that runs on your own machine, never uploads
-your code, and explains what it's doing as it goes. I wanted the savings to be something anyone could
-get, and something you could understand rather than just trust.
+your code, and explains what it's doing as it goes.
 
 **Who benefits, and how**
 
