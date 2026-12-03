@@ -3,7 +3,7 @@
 ![Token-Saver dashboard](assets/dashboard.png)
 
 *Sample week, synthetic data: 3 agents on Claude, OpenAI and Gemini, before and after save mode.
-[Open the sample](assets/sample-dashboard.html) · [dark theme](assets/dashboard-dark.png)*
+[Open the sample](https://DL508.github.io/token-saver/assets/sample-dashboard.html) · [dark theme](assets/dashboard-dark.png)*
 
 ## Getting one
 

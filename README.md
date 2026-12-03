@@ -1,23 +1,23 @@
 <p align="center"><a href="https://DL508.github.io/token-saver/"><img src="docs/assets/social-preview.png" alt="Token-Saver — stop paying twice for the same prompt" width="100%"></a></p>
 
-# Plumb-Token-Saver
+# Token-Saver
 
-**Stop paying twice for the same prompt.** Plumb-Token-Saver is a local tool that cuts token spend on AI coding
+**Stop paying twice for the same prompt.** Token-Saver is a local tool that cuts token spend on AI coding
 agents by keeping the prompt cache working, then helps you choose the cheapest model that still does
 the job. It works with Claude (Claude Code, OpenCode, the Anthropic API), OpenAI (Codex with an API key,
 the OpenAI SDK), Google Gemini, and Amazon Bedrock (with a Bedrock API key).
 
 ```sh
-npx plumb-token-saver verify --yes   # confirm caching on your own key (a few cents)
+npx token-saver verify --yes   # confirm caching on your own key (a few cents)
 # or, from a clone:
 npm install && npm run demo         # see 87% off a sample workload — no API key
 ```
 
 [![CI](https://github.com/DL508/token-saver/actions/workflows/ci.yml/badge.svg)](https://github.com/DL508/token-saver/actions/workflows/ci.yml)
 
-![Everything Plumb-Token-Saver does, on one page](docs/assets/token-saver-overview.png)
+![Everything Token-Saver does, on one page](docs/assets/token-saver-overview.png)
 
-*Every feature on one page. [Interactive version](docs/assets/token-saver-overview.html) · [feature tour](docs/09-feature-tour.md).*
+*Every feature on one page. [Interactive version](https://DL508.github.io/token-saver/assets/token-saver-overview.html) · [feature tour](docs/09-feature-tour.md).*
 · MIT licensed · Node 22+ · 169 tests · CI-enforced coverage · 4 providers · no network needed
 
 ---
@@ -140,7 +140,7 @@ OpenCode plugin:
 
 ## Dashboard
 
-![Plumb-Token-Saver dashboard](docs/assets/dashboard.png)
+![Token-Saver dashboard](docs/assets/dashboard.png)
 
 One self-contained HTML file: offline, no JavaScript, script- and network-blocking CSP, safe to share.
 It shows spend over time, the share of sessions starting with a cache read, avoidable spend by cause
@@ -195,7 +195,7 @@ imitations of the providers' documented cache rules** — not a live invoice. Fu
 
 ## Limitations
 
-Plumb-Token-Saver is pre-1.0. The big ones: no figure here is from a live bill (all modeled); token counts for
+Token-Saver is pre-1.0. The big ones: no figure here is from a live bill (all modeled); token counts for
 thresholds are estimated; ChatGPT/Claude subscriptions and non-Anthropic/OpenAI providers are out of
 scope. The full, honest list is in **[LIMITATIONS.md](LIMITATIONS.md)** — read it before you rely on
 Token-Saver.
@@ -217,15 +217,16 @@ docs/           the articles and setup guide
 
 ## Roadmap
 
-Plumb-Token-Saver is pre-1.0; the path to 1.0 (live-bill proof, more providers, npm/Docker packaging) is in
+Token-Saver is pre-1.0; the path to 1.0 (live-bill proof, more providers, npm/Docker packaging) is in
 **[ROADMAP.md](ROADMAP.md)**.
 
 ## Live site
 
 A ready-made landing page lives in [`site/`](site/) — an animated hero, the origin story, and links to
-the live dashboard and feature demos. To publish it, enable **Settings → Pages → Source: GitHub
-Actions**; the included workflow deploys it to `https://<you>.github.io/plumb-token-saver/` on every push. Rebuild
-it locally with `npm run docs:site`.
+the live dashboard and feature demos. To publish the demo, follow **Part 4** of the
+[publishing guide](docs/publishing-guide.md): **Settings → Pages → Deploy from a branch → `main` → `/docs`**.
+Your demo then goes live at `https://DL508.github.io/token-saver/`. Rebuild the pages locally with
+`npm run docs:site`.
 
 ## Deploying your own copy
 

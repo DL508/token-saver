@@ -2,7 +2,9 @@
 
 Every Token-Saver feature in one place: what it does, the command to run it, real output, and where to
 read more. The one-page picture below has the same groups; the
-[interactive version](assets/token-saver-overview.html) is a self-contained HTML file.
+[interactive version](https://DL508.github.io/token-saver/assets/token-saver-overview.html) opens the
+rendered page on your live site. (A `.html` link on github.com's file view only shows the source code —
+it renders once it's served by GitHub Pages.)
 
 ![Token-Saver feature overview](assets/token-saver-overview.png)
 
