@@ -2,7 +2,7 @@
 
 # Plumb-Token-Saver
 
-**Stop paying twice for the same prompt.** Token-Saver is a local tool that cuts token spend on AI coding
+**Stop paying twice for the same prompt.** Plumb-Token-Saver is a local tool that cuts token spend on AI coding
 agents by keeping the prompt cache working, then helps you choose the cheapest model that still does
 the job. It works with Claude (Claude Code, OpenCode, the Anthropic API), OpenAI (Codex with an API key,
 the OpenAI SDK), Google Gemini, and Amazon Bedrock (with a Bedrock API key).
